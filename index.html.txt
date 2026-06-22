@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janior Tecnology</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#0d1117;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    color:#00bfff;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0d1117,#003366);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h2{
+    font-size:2.5rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#00bfff;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:25px;
+    color:#003366;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.price{
+    color:green;
+    font-size:1.2rem;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card button{
+    width:100%;
+    background:#003366;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.card button:hover{
+    background:#0055aa;
+}
+
+.cart{
+    margin-top:50px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.cart h2{
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+.total{
+    margin-top:20px;
+    font-size:1.3rem;
+    font-weight:bold;
+}
+
+.whatsapp-btn{
+    margin-top:20px;
+    width:100%;
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+footer{
+    margin-top:50px;
+    background:#0d1117;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Janior Tecnology</h1>
+    <p>Tu tienda de tecnología en línea</p>
+</header>
+
+<section class="hero">
+    <h2>Bienvenido a Janior Tecnology</h2>
+    <p>Laptops, celulares, accesorios y mucho más.</p>
+    <a href="#productos" class="btn">Ver Productos</a>
+</section>
+
+<div class="container">
+
+<h2 class="section-title" id="productos">Productos Destacados</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" alt="">
+<div class="card-content">
+<h3>Laptop Gamer</h3>
+<p>Alto rendimiento para juegos y trabajo.</p>
+<div class="price">$899</div>
+<button onclick="agregarProducto('Laptop Gamer',899)">
+Agregar al carrito
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800" alt="">
+<div class="card-content">
+<h3>Smartphone Android</h3>
+<p>Pantalla AMOLED y gran cámara.</p>
+<div class="price">$299</div>
+<button onclick="agregarProducto('Smartphone Android',299)">
+Agregar al carrito
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800" alt="">
+<div class="card-content">
+<h3>Teclado Mecánico</h3>
+<p>RGB profesional para gamers.</p>
+<div class="price">$59</div>
+<button onclick="agregarProducto('Teclado Mecánico',59)">
+Agregar al carrito
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800" alt="">
+<div class="card-content">
+<h3>Mouse Inalámbrico</h3>
+<p>Precisión y comodidad.</p>
+<div class="price">$25</div>
+<button onclick="agregarProducto('Mouse Inalámbrico',25)">
+Agregar al carrito
+</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 Carrito de Compras</h2>
+
+<div id="listaCarrito"></div>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="whatsapp-btn" onclick="enviarWhatsApp()">
+Enviar Pedido por WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Janior Tecnology - Todos los derechos reservados.</p>
+</footer>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregarProducto(nombre, precio){
+
+carrito.push({
+nombre:nombre,
+precio:precio
+});
+
+total += precio;
+
+actualizarCarrito();
+}
+
+function actualizarCarrito(){
+
+let lista = document.getElementById("listaCarrito");
+
+lista.innerHTML = "";
+
+carrito.forEach((producto,index)=>{
+
+lista.innerHTML += `
+<div class="cart-item">
+<span>${producto.nombre}</span>
+<span>$${producto.precio}</span>
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText = total;
+}
+
+function enviarWhatsApp(){
+
+if(carrito.length === 0){
+alert("El carrito está vacío");
+return;
+}
+
+let mensaje = "Hola, deseo realizar el siguiente pedido:%0A%0A";
+
+carrito.forEach(producto=>{
+mensaje += `• ${producto.nombre} - $${producto.precio}%0A`;
+});
+
+mensaje += `%0A💰 Total: $${total}`;
+
+window.open(
+`https://wa.me/505XXXXXXXX?text=${mensaje}`,
+'_blank'
+);
+
+}
+</script>
+
+</body>
+</html>
